@@ -1,5 +1,5 @@
 from datetime import date, timedelta
-import json
+import re
 import streamlit as st
 from planner import ItineraryPlanner, PlannerError
 
@@ -20,7 +20,22 @@ if "messages" not in st.session_state:
         "content": "Hello! I am TravelMate AI. Set your trip details in the sidebar and generate a plan. You can then ask me to change the dates, budget or interests."
     }]
 
+if "confirmation" not in st.session_state:
+    st.session_state.confirmation = None
+
+def confirm_plan():
+    if not st.session_state.itinerary:
+        return "Please generate an itinerary first using the sidebar."
+    try:
+        saved = planner.confirm_itinerary(st.session_state.itinerary)
+        st.session_state.confirmation = saved.read_bytes()
+        return f"Demo itinerary confirmed. Confirmation record saved to `{saved}`. No real booking was made."
+    except OSError as exc:
+        return f"Unable to save the confirmation: {exc}"
+
 def make_plan():
+    st.session_state.confirmation = None
+    st.session_state.itinerary = None
     p = st.session_state.prefs
     st.session_state.itinerary = planner.build_itinerary(
         p["start_date"], p["end_date"], p["budget"], p["interests"], p["people"]
@@ -52,7 +67,7 @@ with st.sidebar:
             st.error(str(exc))
     st.divider()
     st.caption("Supported chat corrections")
-    st.code("Change budget to 15000\nI prefer nature and food\nChange dates to 2026-12-10 to 2026-12-12", language="text")
+    st.code("Change budget to 15000\nI prefer nature and food\nChange dates to 2026-12-10 to 2026-12-12\nConfirm my itinerary", language="text")
 
 left, right = st.columns([1.35, 1])
 with left:
@@ -76,10 +91,14 @@ with left:
         for warning in itinerary["warnings"]:
             st.warning(warning)
         if st.button("✅ Confirm and save this itinerary", type="primary"):
-            saved = planner.confirm_itinerary(itinerary)
-            st.success(f"Demo itinerary confirmed. Confirmation record saved to `{saved}`.")
-            st.caption("This is a local mock write action; no external travel reservation was made.")
-            st.download_button("Download confirmed itinerary JSON", data=saved.read_bytes(), file_name="confirmed_itinerary.json", mime="application/json")
+            response = confirm_plan()
+            st.session_state.messages.append({"role": "assistant", "content": response})
+            if st.session_state.confirmation is None:
+                st.error(response)
+        if st.session_state.confirmation is not None:
+            st.success("Demo itinerary confirmed.")
+            st.caption("No external travel reservation was made.")
+            st.download_button("Download confirmed itinerary JSON", data=st.session_state.confirmation, file_name="confirmed_itinerary.json", mime="application/json")
     else:
         st.markdown("Choose dates, budget and interests in the sidebar, then select **Generate itinerary**.")
         st.write("The planner checks the synthetic attraction catalogue, operating hours and estimated costs.")
@@ -94,18 +113,22 @@ with right:
     user_msg = st.chat_input("E.g. Change my interests to nature and food")
     if user_msg:
         st.session_state.messages.append({"role":"user","content":user_msg})
-        new_prefs, changes = planner.apply_chat_update(user_msg, st.session_state.prefs)
-        if changes:
-            st.session_state.prefs = new_prefs
-            try:
-                make_plan()
-                response = "I updated the trip context: " + "; ".join(changes) + ". I have regenerated the itinerary. Please review the revised plan."
-            except PlannerError as exc:
-                response = "I understood the change, but could not generate a valid plan: " + str(exc)
+        normalized = re.sub(r"[^a-z0-9\s]", "", user_msg.lower()).strip()
+        if normalized in {"confirm", "confirm itinerary", "confirm my itinerary", "yes confirm my itinerary", "yes confirm", "confirm booking", "yes proceed", "finalize my trip", "confirm my trip", "confirm this itinerary"}:
+            response = confirm_plan()
         else:
-            response = ("I can currently update budget (for example, 'change budget to 15000'), "
-                        "interests ('I prefer nature and food'), travel dates using YYYY-MM-DD to YYYY-MM-DD, "
-                        "or traveller count ('4 travellers'). Use the sidebar for the initial trip setup.")
+            new_prefs, changes = planner.apply_chat_update(user_msg, st.session_state.prefs)
+            if changes:
+                st.session_state.prefs = new_prefs
+                try:
+                    make_plan()
+                    response = "I updated the trip context: " + "; ".join(changes) + ". I have regenerated the itinerary. Please review the revised plan."
+                except PlannerError as exc:
+                    response = "I understood the change, but could not generate a valid plan: " + str(exc)
+            else:
+                response = ("I can currently update budget (for example, 'change budget to 15000'), "
+                            "interests ('I prefer nature and food'), travel dates using YYYY-MM-DD to YYYY-MM-DD, "
+                            "or traveller count ('4 travellers'). Say confirm my itinerary to confirm a generated plan. Use the sidebar for the initial trip setup.")
         st.session_state.messages.append({"role":"assistant","content":response})
         st.rerun()
 
