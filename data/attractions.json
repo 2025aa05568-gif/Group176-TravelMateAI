@@ -1,0 +1,167 @@
+[
+  {
+    "id": "A01",
+    "name": "Lalbagh Botanical Garden",
+    "category": "nature",
+    "area": "South Bengaluru",
+    "open": "06:00",
+    "close": "19:00",
+    "visit_hours": 2,
+    "ticket_per_person": 30,
+    "description": "Historic botanical garden with glasshouse and landscaped paths."
+  },
+  {
+    "id": "A02",
+    "name": "Cubbon Park",
+    "category": "nature",
+    "area": "Central Bengaluru",
+    "open": "06:00",
+    "close": "18:00",
+    "visit_hours": 1.5,
+    "ticket_per_person": 0,
+    "description": "Large green park in the city centre."
+  },
+  {
+    "id": "A03",
+    "name": "Bangalore Palace",
+    "category": "history",
+    "area": "Central Bengaluru",
+    "open": "10:00",
+    "close": "17:30",
+    "visit_hours": 2,
+    "ticket_per_person": 250,
+    "description": "Palace museum showcasing architecture and history."
+  },
+  {
+    "id": "A04",
+    "name": "Visvesvaraya Industrial and Technological Museum",
+    "category": "science",
+    "area": "Central Bengaluru",
+    "open": "09:30",
+    "close": "18:00",
+    "visit_hours": 2,
+    "ticket_per_person": 85,
+    "description": "Interactive science and technology exhibits."
+  },
+  {
+    "id": "A05",
+    "name": "ISKCON Bengaluru",
+    "category": "culture",
+    "area": "North Bengaluru",
+    "open": "07:15",
+    "close": "20:00",
+    "visit_hours": 1.5,
+    "ticket_per_person": 0,
+    "description": "Large cultural and spiritual complex."
+  },
+  {
+    "id": "A06",
+    "name": "Bannerghatta Biological Park",
+    "category": "wildlife",
+    "area": "South Bengaluru",
+    "open": "09:30",
+    "close": "17:00",
+    "visit_hours": 3,
+    "ticket_per_person": 260,
+    "description": "Zoo and biological park with wildlife experiences."
+  },
+  {
+    "id": "A07",
+    "name": "Wonderla Amusement Park",
+    "category": "adventure",
+    "area": "South Bengaluru outskirts",
+    "open": "11:00",
+    "close": "18:00",
+    "visit_hours": 4,
+    "ticket_per_person": 1200,
+    "description": "Theme park with rides and water attractions."
+  },
+  {
+    "id": "A08",
+    "name": "Commercial Street",
+    "category": "shopping",
+    "area": "Central Bengaluru",
+    "open": "10:00",
+    "close": "21:00",
+    "visit_hours": 2,
+    "ticket_per_person": 0,
+    "description": "Popular shopping street."
+  },
+  {
+    "id": "A09",
+    "name": "Tipu Sultan's Summer Palace",
+    "category": "history",
+    "area": "South Bengaluru",
+    "open": "08:30",
+    "close": "17:30",
+    "visit_hours": 1.5,
+    "ticket_per_person": 25,
+    "description": "Historic palace and museum."
+  },
+  {
+    "id": "A10",
+    "name": "National Gallery of Modern Art",
+    "category": "art",
+    "area": "Central Bengaluru",
+    "open": "10:00",
+    "close": "17:00",
+    "visit_hours": 1.5,
+    "ticket_per_person": 20,
+    "description": "Gallery featuring modern and contemporary art."
+  },
+  {
+    "id": "A11",
+    "name": "Ulsoor Lake",
+    "category": "nature",
+    "area": "East Bengaluru",
+    "open": "06:00",
+    "close": "20:00",
+    "visit_hours": 1.5,
+    "ticket_per_person": 0,
+    "description": "Urban lake and walking area."
+  },
+  {
+    "id": "A12",
+    "name": "Nandi Hills",
+    "category": "nature",
+    "area": "Bengaluru outskirts",
+    "open": "06:00",
+    "close": "18:00",
+    "visit_hours": 3,
+    "ticket_per_person": 0,
+    "description": "Hill destination known for views and outdoor walks."
+  },
+  {
+    "id": "A13",
+    "name": "VV Puram Food Street",
+    "category": "food",
+    "area": "South Bengaluru",
+    "open": "17:00",
+    "close": "23:00",
+    "visit_hours": 1.5,
+    "ticket_per_person": 0,
+    "description": "Street-food destination with local snacks."
+  },
+  {
+    "id": "A14",
+    "name": "Ramanagara Adventure Zone",
+    "category": "adventure",
+    "area": "Bengaluru outskirts",
+    "open": "09:00",
+    "close": "17:00",
+    "visit_hours": 3,
+    "ticket_per_person": 500,
+    "description": "Mock adventure activity venue for the sample planner."
+  },
+  {
+    "id": "A15",
+    "name": "Vidhana Soudha Viewpoint",
+    "category": "history",
+    "area": "Central Bengaluru",
+    "open": "09:00",
+    "close": "18:00",
+    "visit_hours": 0.5,
+    "ticket_per_person": 0,
+    "description": "Exterior viewing stop near the state legislature building."
+  }
+]
