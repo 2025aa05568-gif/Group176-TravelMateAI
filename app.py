@@ -67,7 +67,7 @@ with st.sidebar:
             st.error(str(exc))
     st.divider()
     st.caption("Supported chat corrections")
-    st.code("Change budget to 15000\nI prefer nature and food\nChange dates to 2026-12-10 to 2026-12-12\nConfirm my itinerary", language="text")
+    st.code("Change budget to 15000\nI prefer nature and food\nChange dates to 2026-12-10 to 2026-12-12\nChange my trip to 2 days\nConfirm my itinerary", language="text")
 
 left, right = st.columns([1.35, 1])
 with left:
@@ -117,8 +117,16 @@ with right:
         if normalized in {"confirm", "confirm itinerary", "confirm my itinerary", "yes confirm my itinerary", "yes confirm", "confirm booking", "yes proceed", "finalize my trip", "confirm my trip", "confirm this itinerary"}:
             response = confirm_plan()
         else:
-            new_prefs, changes = planner.apply_chat_update(user_msg, st.session_state.prefs)
-            if changes:
+            try:
+                new_prefs, changes = planner.apply_chat_update(user_msg, st.session_state.prefs)
+            except PlannerError as exc:
+                new_prefs, changes = st.session_state.prefs, []
+                response = str(exc)
+            else:
+                response = None
+            if response is not None:
+                pass
+            elif changes:
                 st.session_state.prefs = new_prefs
                 try:
                     make_plan()
@@ -128,7 +136,7 @@ with right:
             else:
                 response = ("I can currently update budget (for example, 'change budget to 15000'), "
                             "interests ('I prefer nature and food'), travel dates using YYYY-MM-DD to YYYY-MM-DD, "
-                            "or traveller count ('4 travellers'). Say confirm my itinerary to confirm a generated plan. Use the sidebar for the initial trip setup.")
+                            "trip duration ('Change my trip to 2 days'), or traveller count ('4 travellers'). Say confirm my itinerary to confirm a generated plan. Use the sidebar for the initial trip setup.")
         st.session_state.messages.append({"role":"assistant","content":response})
         st.rerun()
 

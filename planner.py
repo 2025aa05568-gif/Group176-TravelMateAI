@@ -135,6 +135,15 @@ class ItineraryPlanner:
             except ValueError:
                 changes.append("date format was recognised, but one of the dates is invalid")
 
+        # Duration is inclusive of the start date; explicit date ranges take precedence.
+        duration_match = re.search(r"\b(\d+)\s*[- ]?\s*days?\b", low)
+        if duration_match and not date_match:
+            duration = int(duration_match.group(1))
+            if not 1 <= duration <= 7:
+                raise PlannerError("Trip duration must be between 1 and 7 days.")
+            updated["end_date"] = updated["start_date"] + timedelta(days=duration - 1)
+            changes.append(f"trip duration updated to {duration} day(s)")
+
         interest_terms = {i for i in INTERESTS if re.search(r"\b" + re.escape(i) + r"\b", low)}
         if interest_terms and any(word in low for word in ("interest", "prefer", "focus", "like", "instead", "change")):
             updated["interests"] = sorted(interest_terms)

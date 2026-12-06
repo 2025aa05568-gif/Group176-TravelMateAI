@@ -41,6 +41,20 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(set(updated["interests"]), {"nature", "food"})
         self.assertTrue(changes)
 
+    def test_duration_update_preserves_context(self):
+        prefs = {"start_date": date(2027, 1, 1), "end_date": date(2027, 1, 3), "budget": 10000, "people": 2, "interests": ["nature"]}
+        updated, changes = self.planner.apply_chat_update("Change my trip to 2 days", prefs)
+        self.assertEqual(updated, {**prefs, "end_date": date(2027, 1, 2)})
+        self.assertTrue(changes)
+        plan = self.planner.build_itinerary(updated["start_date"], updated["end_date"], updated["budget"], updated["interests"], updated["people"])
+        self.assertEqual(len(plan["days"]), 2)
+
+    def test_invalid_duration_is_rejected(self):
+        prefs = {"start_date": date(2027, 1, 1)}
+        for duration in (0, 8):
+            with self.assertRaises(PlannerError):
+                self.planner.apply_chat_update(f"Change my trip to {duration} days", prefs)
+
     def test_invalid_date_range_is_rejected(self):
         with self.assertRaises(PlannerError):
             self.planner.build_itinerary(date(2027, 1, 3), date(2027, 1, 1), 10000, [], 1)
